@@ -1,18 +1,40 @@
-export const PROFILE = {
+import { ProfileSchema, type Profile } from "@/types/portfolio";
+
+export const PROFILE: Profile = ProfileSchema.parse({
   name: "Rushil Kaul",
-  tagline: "Product Manager — DevTools, AI, B2B SaaS",
+  headline: "I build products that make decisions.",
+  subheadline: "And decide when they shouldn't.",
+  positioning:
+    "AI Product Manager working across autonomous agents, enterprise software, and real-world operations.",
   location: "Delhi NCR, India",
   email: "rushilkaul7@gmail.com",
-  phone: "+91 95994 22178",
+  currentCompany: "Moglix",
+  previousCompanies: ["TestMu AI", "Quark"],
   socials: {
-    linkedin: "https://linkedin.com/in/RushilK",
-    github: "https://github.com/RushilKaul",
+    github: "https://github.com/TheRuKa7",
+    linkedin: "https://www.linkedin.com/in/rushil-kaul",
   },
-  intro:
-    "A scroll through eight years of becoming — from a science-fair stage in 2018 to shipping AI developer tools for 15,000+ customers today.",
-  currentRole: {
-    title: "Associate Product Manager",
-    company: "TestMU AI",
-    since: "June 2025",
+});
+
+export const CAPABILITIES = [
+  {
+    title: "AI Product Judgment",
+    detail:
+      "KaneAI autonomous testing, model routing, production evaluations, human escalation thresholds, and Voice AI workflows.",
   },
-} as const;
+  {
+    title: "Commercial Ownership",
+    detail:
+      "P&L accountability, enterprise packaging, self-serve activation, and contract renewals across B2B developer and procurement platforms.",
+  },
+  {
+    title: "Operational Product Design",
+    detail:
+      "Multi-region procurement automation, dispatch networks, and rider onboarding across high-friction real-world workflows.",
+  },
+  {
+    title: "Technical Building",
+    detail:
+      "Engineering foundation (BE-MBA), hands-on prototyping with HELM, JobAuto, Pathforge, palav.ai, and iDAS.",
+  },
+] as const;

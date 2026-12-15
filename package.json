@@ -13,6 +13,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@types/three": "^0.184.0",
     "clsx": "^2.1.1",
     "flubber": "^0.4.2",
@@ -24,6 +26,7 @@
     "react-dom": "19.2.4",
     "tailwind-merge": "^3.5.0",
     "three": "^0.184.0",
+    "zod": "^4.6.7",
     "zustand": "^5.0.12"
   },
   "devDependencies": {

@@ -1,62 +1,105 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { AppShell } from "@/components/AppShell";
 
-const fraunces = Fraunces({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["opsz", "SOFT", "WONK"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-sans",
   display: "swap",
 });
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const CANONICAL_URL = "https://www.rushilkaul.com";
 
 export const metadata: Metadata = {
-  title: "Rushil Kaul — Product Manager",
+  metadataBase: new URL(CANONICAL_URL),
+  alternates: {
+    canonical: "/",
+  },
+  title: {
+    default: "Rushil Kaul — AI Product Manager | The Decision Machine",
+    template: "%s — Rushil Kaul",
+  },
   description:
-    "From a 2018 science-fair finalist to shipping a $500K→$1M ARR product at TestMU AI. A scroll-driven story of building things.",
-  authors: [{ name: "Rushil Kaul" }],
+    "AI Product Manager working across autonomous agents, enterprise software, and real-world operations. Currently at Moglix; previously at TestMu AI and Quark.",
+  authors: [{ name: "Rushil Kaul", url: CANONICAL_URL }],
   keywords: [
     "Rushil Kaul",
-    "Product Manager",
-    "APM",
-    "TestMU AI",
-    "LambdaTest",
-    "SmartUI",
-    "DevTools",
-    "B2B SaaS",
     "AI Product Manager",
+    "Moglix",
+    "TestMu AI",
+    "Quark",
+    "KaneAI",
+    "Voice AI",
+    "Enterprise SaaS",
+    "Product Management Portfolio",
+    "The Decision Machine",
   ],
   openGraph: {
-    title: "Rushil Kaul — Product Manager",
-    description:
-      "A scroll-driven portfolio — 2018 science-fair finalist to APM shipping AI developer tools.",
     type: "website",
     locale: "en_US",
+    url: CANONICAL_URL,
+    siteName: "Rushil Kaul — The Decision Machine",
+    title: "Rushil Kaul — AI Product Manager",
+    description:
+      "I build products that make decisions. And decide when they shouldn't. Currently at Moglix; previously at TestMu AI and Quark.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rushil Kaul — Product Manager",
+    title: "Rushil Kaul — AI Product Manager",
     description:
-      "A scroll-driven portfolio — 2018 science-fair finalist to APM shipping AI developer tools.",
+      "I build products that make decisions. And decide when they shouldn't. Interactive product portfolio.",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light",
-  themeColor: "#f6efe0",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3F0E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#101311" },
+  ],
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Rushil Kaul",
+  url: CANONICAL_URL,
+  jobTitle: "AI Product Manager",
+  worksFor: {
+    "@type": "Organization",
+    name: "Moglix",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Thapar Institute of Engineering and Technology",
+  },
+  sameAs: [
+    "https://github.com/TheRuKa7",
+    "https://www.linkedin.com/in/rushil-kaul",
+  ],
+  knowsAbout: [
+    "Autonomous AI Agents",
+    "Model Routing & Evaluations",
+    "Enterprise B2B SaaS",
+    "Voice AI",
+    "Procurement & Logistics Operations",
+  ],
 };
 
 export default function RootLayout({
@@ -67,9 +110,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
+      <body className="min-h-screen antialiased selection:bg-[var(--accent)] selection:text-white">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }
